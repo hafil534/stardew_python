@@ -19,11 +19,11 @@ class Portail() :
         #self.pos_bloc_endroit.x =  pos_x #1280//4 
         #self.pos_bloc_endroit.y = pos_y
 
-    def afficher_endroit(self, ecran):
-            ecran.blit(self.endroit_image, (0,0))    
+    def afficher_endroit(self, ecran, camera):
+        ecran.blit(self.endroit_image, camera.appliquer((0, 0)))
 
-    def afficher_portail(self,ecran): 
-            ecran.blit(self.image_bloc_endroit,self.portailpos )        
+    def afficher_portail(self, ecran, camera):
+        ecran.blit(self.image_bloc_endroit, camera.appliquer(self.portailpos))   
         
         #self.pos_bloc_marche.rect.colliderect(other) :
     def collision(self,other) :  

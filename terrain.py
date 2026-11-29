@@ -40,14 +40,13 @@ class Terrain:
                 return True
         return False
 
-    def afficher(self, surface_ecran):
-        surface_ecran.blit(self.sprite, (self.posx, self.posy))
-        
+    def afficher(self, surface_ecran, camera):
+        surface_ecran.blit(self.sprite, camera.appliquer((self.posx, self.posy)))
+
         for y in range(self.nbcasesLong):
             for x in range(self.nbcasesLarg):
                 plante = self.grid[y][x]["plante"]
                 if plante is not None:
                     posxP = self.posx + (x * self.PXCASE)
                     posyP = self.posy + (y * self.PXCASE)
-                    
-                    surface_ecran.blit(plante.image, (posxP, posyP))
+                    surface_ecran.blit(plante.image, camera.appliquer((posxP, posyP)))
