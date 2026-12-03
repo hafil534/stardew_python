@@ -50,3 +50,9 @@ class Terrain:
                     posxP = self.posx + (x * self.PXCASE)
                     posyP = self.posy + (y * self.PXCASE)
                     surface_ecran.blit(plante.image, camera.appliquer((posxP, posyP)))
+
+    def pousseplante(self,terr):
+        for y in range(terr.nbcasesLong):
+            for x in range(terr.nbcasesLarg):
+                if terr.grid[y][x]["plante"] is not None:
+                    terr.grid[y][x]["plante"].croissance()

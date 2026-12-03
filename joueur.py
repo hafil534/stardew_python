@@ -32,3 +32,29 @@ class Joueur(pygame.sprite.Sprite) :
 
     
                         
+    def update(self,jeu,terr,largeur_monde,hauteur_monde,caseperso_x,caseperso_y,Plante,n):
+        # vérifie ou le jouer veut aller (droite, gauche, haut, bas)
+                if jeu.pressed.get(pygame.K_RIGHT) and jeu.joueur.rect.x + jeu.joueur.rect.width < largeur_monde:
+                    jeu.joueur.image = jeu.joueur.imagedroit
+                    jeu.joueur.move_right()
+                if jeu.pressed.get(pygame.K_LEFT) and jeu.joueur.rect.x > 0:
+                    jeu.joueur.image = jeu.joueur.imagegauche
+                    jeu.joueur.move_left()
+                if jeu.pressed.get(pygame.K_UP) and jeu.joueur.rect.y > 0:
+                    jeu.joueur.move_up()
+                if jeu.pressed.get(pygame.K_DOWN) and jeu.joueur.rect.y + jeu.joueur.rect.height < hauteur_monde:
+                    jeu.joueur.move_down()
+                if n == 0:
+                    # planter avec la touche p
+                    if jeu.pressed.get(pygame.K_p):
+                        terr.planter(caseperso_x, caseperso_y, Plante("carote", 10000))
+                    if (
+                        jeu.pressed.get(pygame.K_r)
+                        and 0 <= caseperso_x < terr.nbcasesLarg
+                        and 0 <= caseperso_y < terr.nbcasesLong
+                    ):
+                        if (
+                            terr.grid[caseperso_y][caseperso_x]["plante"] is not None
+                            and terr.grid[caseperso_y][caseperso_x]["plante"].plantepret()
+                        ):
+                            terr.retireplante(caseperso_x, caseperso_y)
