@@ -1,6 +1,8 @@
 import pygame
 from joueur import Joueur
 from plante import Plante
+from terrain import Terrain
+from inventaire import Inventaire
 #création d'une classe jeu
 class Jeu :
     def __init__(self):
@@ -10,4 +12,9 @@ class Jeu :
         # générer le joueur
         self.joueur = Joueur()
         #stocker les touches appuyés
+        self.terr = Terrain(847, 841, 1600, 500, "champ")
         self.pressed = {}
+        
+
+
+    

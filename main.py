@@ -13,6 +13,8 @@ marche = Portail(
     portailpos_x=1280 // 4,
     portailpos_y=0,
 )
+
+
 # renommer la fenetre
 pygame.display.set_caption("Stardew Valley")
 # instance jeu
@@ -32,8 +34,8 @@ button_rect.x = 510
 button_rect.y = 425
 
 ### instance terrain
-terr = Terrain(847, 841, 1600, 500, "champ")
-terr.planter(2, 2, Plante("carote", 10000))
+
+jeu.terr.planter(2, 2, Plante("carote", 10000))
 # test
 # bloc_test = pygame.image.load("assets/sprites/terrain/bloc_test_collision.png")
 # pos_bloc_test = bloc_test.get_rect()
@@ -56,12 +58,12 @@ while running:
         if n == 0:
      # ici on regroupe tout ce qu'il faut afficher dans le monde 0 (monde de depart)
             ecran.blit(background, camera.appliquer((0, 0)))  # ecran noir si on l'enleve
-            terr.afficher(ecran, camera)  # affiche le terrain pour la recolte  , lorsqu'on l'enleve le personnage va tres vite
+            jeu.terr.afficher(ecran, camera)  # affiche le terrain pour la recolte  , lorsqu'on l'enleve le personnage va tres vite
             marche.afficher_portail(ecran, camera)  # affiche le bloc portail
             ecran.blit(jeu.joueur.image, camera.appliquer(jeu.joueur.rect))  # affiche le personnage
                     # factoriser,liste
             if jeu.pressed.get(pygame.K_p):
-                terr.planter(caseperso_x, caseperso_y, Plante("carote", 10000))  # permet de planter avec la touche p
+                jeu.terr.planter(caseperso_x, caseperso_y, Plante("carote", 10000))  # permet de planter avec la touche p
         
             if marche.collision(jeu.joueur.rect):
                 n = 1
@@ -75,8 +77,8 @@ while running:
                 jeu.joueur.rect.x, jeu.joueur.rect.y = 50, 320
 
         camera.suivre(jeu.joueur.rect, largeur_monde, hauteur_monde)
-        caseperso_x = (jeu.joueur.rect.centerx - terr.posx) // terr.PXCASE
-        caseperso_y = (jeu.joueur.rect.centery - terr.posy) // terr.PXCASE
+        caseperso_x = (jeu.joueur.rect.centerx - jeu.terr.posx) // jeu.terr.PXCASE
+        caseperso_y = (jeu.joueur.rect.centery - jeu.terr.posy) // jeu.terr.PXCASE
 
         # ajouter l'image de fond dans l'interface pygame
         # ecran.blit(background, camera.appliquer((0, 0)))
@@ -93,9 +95,9 @@ while running:
        
        
         
-        jeu.joueur.update(jeu,terr,largeur_monde,hauteur_monde,caseperso_x,caseperso_y,Plante,n)
+        jeu.joueur.update(jeu,jeu.terr,largeur_monde,hauteur_monde,caseperso_x,caseperso_y,Plante,n)
        
-        terr.pousseplante(terr)
+        jeu.terr.pousseplante(jeu.terr)
         # if jeu.joueur.rect.colliderect(pos_bloc_test) :
         #    pygame.quit()
 
@@ -119,4 +121,4 @@ while running:
                 jeu.is_playing = True
 
     pygame.display.flip()
-    clock.tick(60)
+    clock.tick(30)
