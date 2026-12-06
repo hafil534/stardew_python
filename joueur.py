@@ -32,7 +32,7 @@ class Joueur(pygame.sprite.Sprite) :
 
     
                         
-    def update(self,jeu,terr,largeur_monde,hauteur_monde,caseperso_x,caseperso_y,Plante,n):
+    def update(self,jeu,terr,largeur_monde,hauteur_monde,caseperso_x,caseperso_y,Plante,n,inventaire):
         # vérifie ou le jouer veut aller (droite, gauche, haut, bas)
                 if jeu.pressed.get(pygame.K_RIGHT) and jeu.joueur.rect.x + jeu.joueur.rect.width < largeur_monde:
                     jeu.joueur.image = jeu.joueur.imagedroit
@@ -57,4 +57,4 @@ class Joueur(pygame.sprite.Sprite) :
                             terr.grid[caseperso_y][caseperso_x]["plante"] is not None
                             and terr.grid[caseperso_y][caseperso_x]["plante"].plantepret()
                         ):
-                            terr.retireplante(caseperso_x, caseperso_y)
+                            terr.retireplante(caseperso_x, caseperso_y,inventaire)

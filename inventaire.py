@@ -45,3 +45,20 @@ class Inventaire :
                 return True
             
         return False
+
+    
+
+    def vente(self):
+        objets = 0
+        argent = 0
+
+        for slot in self.inventaire:
+            if slot[0] is not None and slot[1] > 0:
+                objets += slot[1]
+                # on vide le slot
+                slot[0] = None
+                slot[1] = 0
+
+        argent += objets * 1  
+       
+        return argent

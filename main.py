@@ -4,7 +4,7 @@ from terrain import Terrain
 from plante import Plante
 from portail import Portail
 from camera import Camera
-
+from inventaire import Inventaire
 # ouverture de la fenetre pygame
 pygame.init()
 marche = Portail(
@@ -32,6 +32,7 @@ button = pygame.transform.scale(button, (275, 175))
 button_rect = button.get_rect()
 button_rect.x = 510
 button_rect.y = 425
+inventaire =Inventaire()
 
 ### instance terrain
 
@@ -95,8 +96,8 @@ while running:
        
        
         
-        jeu.joueur.update(jeu,jeu.terr,largeur_monde,hauteur_monde,caseperso_x,caseperso_y,Plante,n)
-       
+        jeu.joueur.update(jeu,jeu.terr,largeur_monde,hauteur_monde,caseperso_x,caseperso_y,Plante,n,inventaire)
+     
         jeu.terr.pousseplante(jeu.terr)
         # if jeu.joueur.rect.colliderect(pos_bloc_test) :
         #    pygame.quit()
