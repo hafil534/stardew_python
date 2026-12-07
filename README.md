@@ -13,3 +13,8 @@ _Pour la recole
 
 _jai ajouté une methode dans la classe plante pour teste si une plante est pret a etre récolté et j'ai aussi  crée 
 une méthode dans la classe du joueur pour savoir si le joueur est proche d'une plante 
+
+
+
+__ monde0 et monde1 ca sert a rien c'etait pour voir comment compresser les fichiers mais je laisse quand meme on sait jamais 
+normalement c'est modulaire on peut faire autant de portail qu'on veut 
