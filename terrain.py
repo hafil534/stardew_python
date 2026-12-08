@@ -33,11 +33,10 @@ class Terrain:
                 return True
         return False
 
-    def retireplante(self,x,y,inventaire):
+    def retireplante(self,x,y):
         if 1 <= x < self.nbcasesLarg-1 and 1 <= y < self.nbcasesLong-1:
             if self.grid[y][x]["plante"] is not None:
                 self.grid[y][x]["plante"] = None
-                inventaire.ajout_objet(self.grid[y][x]["plante"],1)
                 return True
         return False
 

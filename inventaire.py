@@ -49,16 +49,46 @@ class Inventaire :
     
 
     def vente(self):
-        objets = 0
-        argent = 0
+
+        prix_objets = {
+            "blé" : 1,
+            "carote" : 2,
+            "minerai" : 10,
+        }
+
+        gain_argent = 0
+
 
         for slot in self.inventaire:
+            
             if slot[0] is not None and slot[1] > 0:
-                objets += slot[1]
+                prix =  prix_objets.get(slot[0], 0)
+                gain_argent += prix * slot[1]
+
                 # on vide le slot
                 slot[0] = None
                 slot[1] = 0
-
-        argent += objets * 1  
        
-        return argent
+        return gain_argent
+    
+
+    def afficher_inventaire(self, ecran):
+
+        x = 100
+        y = 680
+
+        font = pygame.font.Font(None, 20)
+
+        for slot in self.inventaire:
+            if slot[0] is not None:
+                nom_objet = slot[0]
+                quantite = slot[1]
+                text = font.render(f"{nom_objet} : {quantite}", True, (255, 255, 255))
+            else :
+                text = font.render("Emplacement vide", True, (255, 255, 255))
+
+            ecran.blit(text, (x, y))
+            x += 200
+            
+    
+               

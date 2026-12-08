@@ -1,4 +1,6 @@
 import pygame
+from inventaire import Inventaire
+from plante import Plante
 
 
 class Joueur(pygame.sprite.Sprite) :
@@ -14,7 +16,7 @@ class Joueur(pygame.sprite.Sprite) :
         self.rect = self.image.get_rect()
         self.rect.x = 200
         self.rect.y = 100
-        
+        self.inventaire = Inventaire()
 
     # modifier les coordonnée donc déplacer le joueur
     def move_right(self):
@@ -32,7 +34,7 @@ class Joueur(pygame.sprite.Sprite) :
 
     
                         
-    def update(self,jeu,terr,largeur_monde,hauteur_monde,caseperso_x,caseperso_y,Plante,n,inventaire):
+    def update(self,jeu,terr,largeur_monde,hauteur_monde,caseperso_x,caseperso_y,Plante,n):
         # vérifie ou le jouer veut aller (droite, gauche, haut, bas)
                 if jeu.pressed.get(pygame.K_RIGHT) and jeu.joueur.rect.x + jeu.joueur.rect.width < largeur_monde:
                     jeu.joueur.image = jeu.joueur.imagedroit
@@ -42,6 +44,7 @@ class Joueur(pygame.sprite.Sprite) :
                     jeu.joueur.move_left()
                 if jeu.pressed.get(pygame.K_UP) and jeu.joueur.rect.y > 0:
                     jeu.joueur.move_up()
+
                 if jeu.pressed.get(pygame.K_DOWN) and jeu.joueur.rect.y + jeu.joueur.rect.height < hauteur_monde:
                     jeu.joueur.move_down()
                 if n == 0:
@@ -57,4 +60,5 @@ class Joueur(pygame.sprite.Sprite) :
                             terr.grid[caseperso_y][caseperso_x]["plante"] is not None
                             and terr.grid[caseperso_y][caseperso_x]["plante"].plantepret()
                         ):
-                            terr.retireplante(caseperso_x, caseperso_y,inventaire)
+                            terr.retireplante(caseperso_x, caseperso_y)
+                            jeu.joueur.inventaire.ajout_objet("carote", 1)

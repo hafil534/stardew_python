@@ -1,26 +1,35 @@
 import pygame
-from portail import Portail 
-from plante import Plante
+from portail import Portail
 
 
-class Monde0() :
-    def monde_marche(self,ferme,jeu,ecran,camera,caseperso_x,caseperso_y,n): 
-        # ici on regroupe tout ce qu'il faut afficher dans le monde 0 (monde de depart)
-        #ecran.blit(background, camera.appliquer((0, 0)))  # ecran noir si on l'enleve
+class Marche:
 
-        ferme.afficher_endroit(ecran, camera.appliquer((0, 0)))
-        jeu.terr.afficher(ecran, camera)  # affiche le terrain pour la recolte  , lorsqu'on l'enleve le personnage va tres vite
-        ferme.afficher_portail(ecran, camera.appliquer(ferme.portailpos))  # affiche le bloc portail
-        ecran.blit(jeu.joueur.image, camera.appliquer(jeu.joueur.rect))  # affiche le personnage
-        if jeu.pressed.get(pygame.K_p):
-            jeu.terr.planter(caseperso_x, caseperso_y, Plante("carote", 10000))  # permet de planter avec la touche p
-        if ferme.collision(jeu.joueur.rect):
-            jeu.joueur.rect.x, jeu.joueur.rect.y = 1280 // 4, 320
-            n = 1      
-            return n                      
-                                      
-                                      
-                                      
+    def __init__(self):
+        self.background = pygame.image.load("assets/sprites/carte/background_marche.jpg")
+        self.largeur = self.background.get_width()
+        self.hauteur = self.background.get_height()
+
+        # Portail pour revenir à la ferme
+        self.portail_ferme = Portail(
+            nom_endroit="background_ferme",
+            nom_bloc_collision="bloc_collision",
+            portailpos_x=320,
+            portailpos_y=450,
+            taille_bloc=(60, 60),
+        )
+        self.zone_vente = Portail(
+            nom_endroit = "zone_vente",
+            nom_bloc_collision = "bloc_collision",
+            portailpos_x = 500 ,
+            portailpos_y = 300,
+            taille_bloc = (100, 100),
+        )
+
+    def afficher(self, ecran, camera):
+        ecran.blit(self.background, camera.appliquer((0, 0)))
+        self.portail_ferme.afficher_portail(ecran, camera)
+
+                   
                                       
                                       
                                       
